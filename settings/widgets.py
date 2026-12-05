@@ -20,7 +20,7 @@ def icon(fg='text', bg='dark', fontsize=12, text="?"):
         **base(fg, bg),
         fontsize=fontsize,
         text=text,
-        padding=3
+        padding=4
     )
 
 
@@ -29,7 +29,7 @@ def powerline(fg="light", bg="dark"):
         **base(fg, bg),
         text="", # Icon: nf-oct-triangle_left
         fontsize=37,
-        padding=-2
+        padding=-4
     )
 
 
@@ -44,10 +44,10 @@ def workspaces():
             margin_x=0,
             padding_y=8,
             padding_x=5,
-            borderwidth=1,
+            borderwidth=3,
             active=colors['active'],
             inactive=colors['inactive'],
-            rounded=False,
+            rounded=True,
             highlight_method='block',
             urgent_alert_method='block',
             urgent_border=colors['urgent'],
@@ -55,7 +55,7 @@ def workspaces():
             this_screen_border=colors['grey'],
             other_current_screen_border=colors['dark'],
             other_screen_border=colors['dark'],
-            disable_drag=True
+            disable_drag=True,
         ),
         separator(),
         widget.WindowName(**base(fg='focus'), fontsize=14, padding=5),
@@ -105,7 +105,7 @@ primary_widgets = [
 
     powerline('color2', 'color3'),
 
-    widget.CurrentLayoutIcon(**base(bg='color2'), scale=0.65),
+    widget.CurrentLayout(**base(bg='color2'), mode='icon', scale=0.65),
 
     widget.CurrentLayout(**base(bg='color2'), padding=5),
 
@@ -127,7 +127,7 @@ secondary_widgets = [
 
     powerline('color1', 'dark'),
 
-    widget.CurrentLayoutIcon(**base(bg='color1'), scale=0.65),
+    widget.CurrentLayout(**base(bg='color1'), mode='icon', scale=0.65),
 
     widget.CurrentLayout(**base(bg='color1'), padding=5),
 
@@ -137,6 +137,7 @@ secondary_widgets = [
 
     powerline('dark', 'color2'),
 ]
+
 
 widget_defaults = {
     'font': 'UbuntuMono Nerd Font Bold',

@@ -1,5 +1,5 @@
 # Qtile keybindings
-
+import os
 from libqtile.config import Key
 # from libqtile.command import lazy
 from libqtile.lazy import lazy
@@ -49,7 +49,7 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
     # ------------ App Configs ------------
 
     # Menu
-    ([mod, "shift"], "Return", lazy.spawn("rofi -show run")),
+    ([mod, "shift"], "Return", lazy.spawn("rofi -show drun -show-icons -b")),
 
     # Window Nav
     ([mod, "shift"], "m", lazy.spawn("rofi -show")),
@@ -94,7 +94,7 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
     #([mod], "u", lazy.spawn("unityhub")),
 
     # Spotify
-    ([mod], "s", lazy.spawn("spotube")),
+    ([mod], "s", lazy.spawn("spotify-launcher")),
 
     # Torrent
     ([mod], "q", lazy.spawn("qbittorrent")),
@@ -124,11 +124,12 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
 
     # Brightness
 
-    ([], "XF86MonBrightnessUp", lazy.spawn("xbacklight -inc 5")),
-    ([], "XF86MonBrightnessDown", lazy.spawn("xbacklight -dec 5")),
+    # Brightness
+    ([], "XF86MonBrightnessUp",   lazy.spawn(os.path.expanduser("~/.config/qtile/scripts/brillo.sh up"))),
+    ([], "XF86MonBrightnessDown", lazy.spawn(os.path.expanduser("~/.config/qtile/scripts/brillo.sh down"))),
 
-    ([mod], "m", lazy.spawn("xrandr --output eDP --brightness 1")),
-    ([mod], "n", lazy.spawn("xrandr --output eDP --brightness .5")),
+    ([mod], "m", lazy.spawn("sh -c 'xrandr --output eDP --brightness 1 && notify-send -h string:x-dunst-stack-tag:brillo -h int:value:100 -t 1500 \"Brillo máximo\"'")),
+    ([mod], "n", lazy.spawn("sh -c 'xrandr --output eDP --brightness .5 && notify-send -h string:x-dunst-stack-tag:brillo -h int:value:50 -t 1500 \"Brillo 50%\"'")),
 
     # Player controls
     ([], "XF86AudioPlay", lazy.spawn("playerctl play-pause")),
