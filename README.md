@@ -18,4 +18,5 @@ Requisitos
 
     Dependencias adicionales según las configuraciones y scripts utilizados.​
 
-![imagen](https://github.com/user-attachments/assets/5219a191-0fac-48ec-a184-46949fa03bdd)
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b4711903-79a1-4a96-b372-c71371fa9474" />
+
